@@ -1,0 +1,6 @@
+SDK_VertexLitGeneric
+{
+	"$basetexture" "EZ2/Models/Weapons/V_IRifle_Proto/V_IRifle_core"
+	"$surfaceprop" "metal"
+	"$selfillum" 1
+}

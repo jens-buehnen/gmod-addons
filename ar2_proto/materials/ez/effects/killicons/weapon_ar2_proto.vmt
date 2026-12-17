@@ -1,0 +1,8 @@
+"UnlitGeneric"
+{
+	"$basetexture" "ez/effects/killicons/weapon_ar2_proto"
+	"$ignorez"			1
+	"$vertexcolor" 		1
+	"$vertexalpha" 		1
+	"$nolod" 			1
+}
