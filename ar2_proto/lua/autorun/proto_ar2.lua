@@ -186,9 +186,8 @@ if SERVER then
 				ClipTimer = CurTime() + 5
 				if
 					ply:GetAmmoCount("ar2_proto") >= game.GetAmmoMax(game.GetAmmoID("ar2_proto"))
-					and ply:GetWeapon("weapon_ar2_proto"):GetMaxClip1()
-							- ply:GetWeapon("weapon_ar2_proto"):Clip1()
-						> 0
+					and ply:GetWeapon("weapon_ar2_proto"):GetMaxClip1() - ply:GetWeapon("weapon_ar2_proto"):Clip1() > 0
+					and ply:GetWeapon("weapon_ar2_proto").ReloadTime <= CurTime()
 				then
 					ply:GetWeapon("weapon_ar2_proto"):SetClip1(
 						math.Clamp(
