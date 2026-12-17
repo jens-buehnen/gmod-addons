@@ -153,62 +153,64 @@ sound.Add({
 	sound = "weapons/ez2/player/cloth/cloth8.wav",
 })
 
-if SERVER then
-	local AmmoTimer = CurTime() + 0.5
-	local ClipTimer = CurTime() + 5
-	local BallTimer = CurTime() + 10
+if CLIENT then
+	return 0
+end
 
-	hook.Add("Think", "Ar2_Proto_Loop", function()
-		for _, ply in player.Iterator() do
-			if not ply:HasWeapon("weapon_ar2_proto") then
-				return 0
-			end
+local AmmoTimer = CurTime() + 0.5
+local ClipTimer = CurTime() + 5
+local BallTimer = CurTime() + 10
 
-			if ply:GetAmmoCount("ar2_proto") >= game.GetAmmoMax(game.GetAmmoID("ar2_proto")) then
-				AmmoTimer = CurTime() + 0.5
-			end
+hook.Add("Think", "Ar2_Proto_Loop", function()
+	for _, ply in player.Iterator() do
+		if not ply:HasWeapon("weapon_ar2_proto") then
+			return 0
+		end
 
-			if AmmoTimer <= CurTime() then
-				AmmoTimer = (CurTime() + 0.5)
-				if ply:GetAmmoCount("ar2_proto") <= game.GetAmmoMax(game.GetAmmoID("ar2_proto")) then
-					ply:GiveAmmo(1, "ar2_proto", true)
-				end
-			end
+		if ply:GetAmmoCount("ar2_proto") >= game.GetAmmoMax(game.GetAmmoID("ar2_proto")) then
+			AmmoTimer = CurTime() + 0.5
+		end
 
-			if
-				ply:GetAmmoCount("ar2_proto") >= game.GetAmmoMax(game.GetAmmoID("ar2_proto"))
-				and ply:GetWeapon("weapon_ar2_proto"):GetMaxClip1() - ply:GetWeapon("weapon_ar2_proto"):Clip1() <= 0
-			then
-				ClipTimer = CurTime() + 5
-			end
-
-			if ClipTimer <= CurTime() then
-				ClipTimer = CurTime() + 5
-				if
-					ply:GetAmmoCount("ar2_proto") >= game.GetAmmoMax(game.GetAmmoID("ar2_proto"))
-					and ply:GetWeapon("weapon_ar2_proto"):GetMaxClip1() - ply:GetWeapon("weapon_ar2_proto"):Clip1() > 0
-					and ply:GetWeapon("weapon_ar2_proto").ReloadTime <= CurTime()
-				then
-					ply:GetWeapon("weapon_ar2_proto"):SetClip1(
-						math.Clamp(
-							ply:GetWeapon("weapon_ar2_proto"):Clip1() + 5,
-							0,
-							ply:GetWeapon("weapon_ar2_proto"):GetMaxClip1()
-						)
-					)
-				end
-			end
-
-			if ply:GetAmmoCount("ar2_proto_alt") >= game.GetAmmoMax(game.GetAmmoID("ar2_proto_alt")) then
-				BallTimer = CurTime() + 10
-			end
-
-			if BallTimer <= CurTime() then
-				BallTimer = CurTime() + 10
-				if ply:GetAmmoCount("ar2_proto_alt") <= game.GetAmmoMax(game.GetAmmoID("ar2_proto_alt")) then
-					ply:GiveAmmo(1, "ar2_proto_alt", true)
-				end
+		if AmmoTimer <= CurTime() then
+			AmmoTimer = (CurTime() + 0.5)
+			if ply:GetAmmoCount("ar2_proto") <= game.GetAmmoMax(game.GetAmmoID("ar2_proto")) then
+				ply:GiveAmmo(1, "ar2_proto", true)
 			end
 		end
-	end)
-end
+
+		if
+			ply:GetAmmoCount("ar2_proto") >= game.GetAmmoMax(game.GetAmmoID("ar2_proto"))
+			and ply:GetWeapon("weapon_ar2_proto"):GetMaxClip1() - ply:GetWeapon("weapon_ar2_proto"):Clip1() <= 0
+		then
+			ClipTimer = CurTime() + 5
+		end
+
+		if ClipTimer <= CurTime() then
+			ClipTimer = CurTime() + 5
+			if
+				ply:GetAmmoCount("ar2_proto") >= game.GetAmmoMax(game.GetAmmoID("ar2_proto"))
+				and ply:GetWeapon("weapon_ar2_proto"):GetMaxClip1() - ply:GetWeapon("weapon_ar2_proto"):Clip1() > 0
+				and ply:GetWeapon("weapon_ar2_proto").ReloadTime <= CurTime()
+			then
+				ply:GetWeapon("weapon_ar2_proto"):SetClip1(
+					math.Clamp(
+						ply:GetWeapon("weapon_ar2_proto"):Clip1() + 5,
+						0,
+						ply:GetWeapon("weapon_ar2_proto"):GetMaxClip1()
+					)
+				)
+			end
+		end
+
+		if ply:GetAmmoCount("ar2_proto_alt") >= game.GetAmmoMax(game.GetAmmoID("ar2_proto_alt")) then
+			BallTimer = CurTime() + 10
+		end
+
+		if BallTimer <= CurTime() then
+			BallTimer = CurTime() + 10
+			if ply:GetAmmoCount("ar2_proto_alt") <= game.GetAmmoMax(game.GetAmmoID("ar2_proto_alt")) then
+				ply:GiveAmmo(1, "ar2_proto_alt", true)
+			end
+		end
+	end
+end)
