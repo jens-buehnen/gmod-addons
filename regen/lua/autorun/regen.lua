@@ -5,8 +5,12 @@ end
 local HealthRegenTimer = CurTime() + 2.5
 local ArmorRegenTimer = CurTime() + 2.5
 
-CreateConVar("sv_maxarmor", 200, FCVAR_ARCHIVE)
 CreateConVar("sv_maxhealth", 100, FCVAR_ARCHIVE)
+CreateConVar("sv_health_regen_amount", 5, FCVAR_ARCHIVE)
+CreateConVar("sv_health_regen_delay", 2.5, FCVAR_ARCHIVE)
+CreateConVar("sv_maxarmor", 200, FCVAR_ARCHIVE)
+CreateConVar("sv_armor_regen_amount", 5, FCVAR_ARCHIVE)
+CreateConVar("sv_armor_regen_delay", 2.5, FCVAR_ARCHIVE)
 CreateConVar("sv_max_citadel_charger_mult", 2, FCVAR_ARCHIVE)
 
 hook.Add("Think", "Regen_Loop", function()
@@ -17,33 +21,35 @@ hook.Add("Think", "Regen_Loop", function()
 
 	for _, ply in player.Iterator() do
 		if not ply:Alive() then
-			HealthRegenTimer = CurTime() + 2.5
-			ArmorRegenTimer = CurTime() + 2.5
+			HealthRegenTimer = CurTime() + GetConVarNumber("sv_health_regen_delay")
+			ArmorRegenTimer = CurTime() + GetConVarNumber("sv_armor_regen_delay")
 			return 0
 		end
 
-		ply:SetMaxArmor(GetConVarNumber("sv_maxarmor"))
 		ply:SetMaxHealth(GetConVarNumber("sv_maxhealth"))
+		ply:SetMaxArmor(GetConVarNumber("sv_maxarmor"))
 
 		if ply:Health() >= ply:GetMaxHealth() then
-			HealthRegenTimer = CurTime() + 2.5
+			HealthRegenTimer = CurTime() + GetConVarNumber("sv_health_regen_delay")
 		end
 
 		if HealthRegenTimer <= CurTime() then
-			HealthRegenTimer = CurTime() + 2.5
+			HealthRegenTimer = CurTime() + GetConVarNumber("sv_armor_health_delay")
 			if ply:GetMaxHealth() >= ply:Health() then
-				ply:SetHealth(math.Clamp(ply:Health() + 5, 0, ply:GetMaxHealth()))
+				ply:SetHealth(
+					math.Clamp(ply:Health() + GetConVarNumber("sv_health_regen_amount"), 0, ply:GetMaxHealth())
+				)
 			end
 		end
 
 		if ply:Armor() >= ply:GetMaxArmor() then
-			ArmorRegenTimer = CurTime() + 2.5
+			ArmorRegenTimer = CurTime() + GetConVarNumber("sv_armor_regen_delay")
 		end
 
 		if ArmorRegenTimer <= CurTime() then
-			ArmorRegenTimer = CurTime() + 2.5
+			ArmorRegenTimer = CurTime() + GetConVarNumber("sv_armor_regen_delay")
 			if ply:GetMaxArmor() >= ply:Armor() then
-				ply:SetArmor(math.Clamp(ply:Armor() + 5, 0, ply:GetMaxArmor()))
+				ply:SetArmor(math.Clamp(ply:Armor() + GetConVarNumber("sv_armor_regen_amount"), 0, ply:GetMaxArmor()))
 			end
 		end
 	end
