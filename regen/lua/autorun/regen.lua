@@ -2,9 +2,6 @@ if CLIENT then
 	return 0
 end
 
-local HealthRegenTimer = CurTime() + 2.5
-local ArmorRegenTimer = CurTime() + 2.5
-
 CreateConVar("sv_maxhealth", 100, FCVAR_ARCHIVE)
 CreateConVar("sv_health_regen_amount", 5, FCVAR_ARCHIVE)
 CreateConVar("sv_health_regen_delay", 2.5, FCVAR_ARCHIVE)
@@ -12,6 +9,9 @@ CreateConVar("sv_maxarmor", 200, FCVAR_ARCHIVE)
 CreateConVar("sv_armor_regen_amount", 5, FCVAR_ARCHIVE)
 CreateConVar("sv_armor_regen_delay", 2.5, FCVAR_ARCHIVE)
 CreateConVar("sv_max_citadel_charger_mult", 2, FCVAR_ARCHIVE)
+
+local HealthRegenTimer = CurTime() + GetConVarNumber("sv_health_regen_delay")
+local ArmorRegenTimer = CurTime() + GetConVarNumber("sv_armor_regen_delay")
 
 hook.Add("Think", "Regen_Loop", function()
 	RunConsoleCommand(
@@ -34,7 +34,7 @@ hook.Add("Think", "Regen_Loop", function()
 		end
 
 		if HealthRegenTimer <= CurTime() then
-			HealthRegenTimer = CurTime() + GetConVarNumber("sv_armor_health_delay")
+			HealthRegenTimer = CurTime() + GetConVarNumber("sv_health_regen_delay")
 			if ply:GetMaxHealth() >= ply:Health() then
 				ply:SetHealth(
 					math.Clamp(ply:Health() + GetConVarNumber("sv_health_regen_amount"), 0, ply:GetMaxHealth())
