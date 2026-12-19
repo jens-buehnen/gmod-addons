@@ -153,6 +153,30 @@ sound.Add({
 	sound = "weapons/ez2/player/cloth/cloth8.wav",
 })
 
+game.AddAmmoType({
+	name = "AR2_PROTO",
+	dmgtype = DMG_BULLET,
+	tracer = TRACER_LINE_AND_WHIZ,
+	plydmg = sk_plr_dmg_ar2,
+	npcdmg = sk_npc_dmg_ar2,
+	force = 720,
+	maxcarry = 180,
+	minsplash = 4,
+	maxsplash = 8,
+})
+
+game.AddAmmoType({
+	name = "AR2_PROTO_ALT",
+	dmgtype = DMG_DISSOLVE,
+	tracer = TRACER_NONE,
+	plydmg = 0,
+	npcdmg = 0,
+	force = 0,
+	maxcarry = 5,
+	minsplash = 4,
+	maxsplash = 8,
+})
+
 if CLIENT then
 	return 0
 end
