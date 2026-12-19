@@ -181,9 +181,9 @@ if CLIENT then
 	return 0
 end
 
-AmmoTimer = CurTime() + 0.5
-ClipTimer = CurTime() + 5
-BallTimer = CurTime() + 10
+local AmmoTimer = CurTime() + 0.5
+local ClipTimer = CurTime() + 5
+local BallTimer = CurTime() + 10
 
 hook.Add("Think", "Ar2_Proto_Loop", function()
 	for _, ply in player.Iterator() do
@@ -196,7 +196,7 @@ hook.Add("Think", "Ar2_Proto_Loop", function()
 		end
 
 		if AmmoTimer <= CurTime() then
-			AmmoTimer = (CurTime() + 0.5)
+			AmmoTimer = CurTime() + 0.5
 			ply:GiveAmmo(1, "ar2_proto", true)
 		end
 
@@ -209,10 +209,7 @@ hook.Add("Think", "Ar2_Proto_Loop", function()
 
 		if ClipTimer <= CurTime() then
 			ClipTimer = CurTime() + 5
-			if
-				ply:GetAmmoCount("ar2_proto") >= game.GetAmmoMax(game.GetAmmoID("ar2_proto"))
-				and ply:GetWeapon("weapon_ar2_proto").ReloadTime <= CurTime()
-			then
+			if ply:GetWeapon("weapon_ar2_proto").ReloadTime <= CurTime() then
 				ply:GetWeapon("weapon_ar2_proto"):SetClip1(
 					math.Clamp(
 						ply:GetWeapon("weapon_ar2_proto"):Clip1() + 5,
