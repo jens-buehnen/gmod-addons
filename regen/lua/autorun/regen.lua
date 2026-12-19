@@ -44,6 +44,7 @@ hook.Add("Think", "Regen_Loop", function()
 
 		if ply:Armor() >= ply:GetMaxArmor() or ply:IsSuitEquipped() == false then
 			ArmorRegenTimer = CurTime() + GetConVarNumber("sv_armor_regen_delay")
+			return
 		end
 
 		if ArmorRegenTimer <= CurTime() then

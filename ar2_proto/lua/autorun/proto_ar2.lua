@@ -157,9 +157,9 @@ if CLIENT then
 	return 0
 end
 
-local AmmoTimer = CurTime() + 0.5
-local ClipTimer = CurTime() + 5
-local BallTimer = CurTime() + 10
+AmmoTimer = CurTime() + 0.5
+ClipTimer = CurTime() + 5
+BallTimer = CurTime() + 10
 
 hook.Add("Think", "Ar2_Proto_Loop", function()
 	for _, ply in player.Iterator() do
