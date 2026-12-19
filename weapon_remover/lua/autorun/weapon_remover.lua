@@ -5,8 +5,8 @@ hook.Add("PopulateToolMenu", "Weapon_Remover", function()
 	spawnmenu.AddToolMenuOption(
 		"Utilities",
 		"Weapon_Remover",
-		"Remove Current Weapon",
-		"Remove Current Weapon",
+		"Remove Weapons",
+		"Remove Weapons",
 		"",
 		"",
 		function(panel)
