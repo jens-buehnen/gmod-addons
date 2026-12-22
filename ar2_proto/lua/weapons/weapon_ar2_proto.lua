@@ -85,7 +85,7 @@ function SWEP:Reload()
 		return false
 	end
 	self:DefaultReload(ACT_VM_RELOAD)
-	self.ReloadTime = CurTime() + self.Owner:GetViewModel():SequenceDuration()
+	self.ReloadTime = CurTime() + self.Owner:GetViewModel():SequenceDuration() - 0.2
 end
 
 function SWEP:PrimaryAttack()
