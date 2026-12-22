@@ -81,6 +81,9 @@ function SWEP:Deploy()
 end
 
 function SWEP:Reload()
+	if self.ReloadTime <= CurTime() then
+		return false
+	end
 	self:DefaultReload(ACT_VM_RELOAD)
 	self.ReloadTime = CurTime() + self.Owner:GetViewModel():SequenceDuration()
 end
