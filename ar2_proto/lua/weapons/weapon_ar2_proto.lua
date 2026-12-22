@@ -41,6 +41,7 @@ SWEP.Secondary.DefaultClip = 0
 SWEP.Secondary.Automatic = true
 SWEP.Secondary.Ammo = "ar2_proto_alt"
 SWEP.Secondary.Delay = 1.5
+SWEP.ReloadTime = 0
 
 function SWEP:Initialize()
 	self:SetHoldType(self.HoldType)
@@ -55,7 +56,6 @@ function SWEP:Initialize()
 	self.viewpunches = 0
 	self.Idle = 0
 	self.IdleTimer = CurTime() + 1
-	ReloadTime = 0
 end
 
 function SWEP:Deploy()
@@ -81,11 +81,11 @@ function SWEP:Deploy()
 end
 
 function SWEP:Reload()
-	if ReloadTime <= CurTime() then
+	if self.ReloadTime <= CurTime() then
 		return false
 	end
 	self:DefaultReload(ACT_VM_RELOAD)
-	ReloadTime = CurTime() + self.Owner:GetViewModel():SequenceDuration() - 0.2
+	self.ReloadTime = CurTime() + self.Owner:GetViewModel():SequenceDuration() - 0.2
 end
 
 function SWEP:PrimaryAttack()
@@ -228,7 +228,7 @@ end
 
 function SWEP:Holster(wep)
 	self:StopSound("weapons/ez2/proto_ar2/charging.wav")
-	ReloadTime = CurTime()
+	self.ReloadTime = CurTime()
 
 	if CLIENT and IsValid(self.Owner) and not self.Owner:IsNPC() then
 		local vm = self.Owner:GetViewModel()
