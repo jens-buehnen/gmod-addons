@@ -207,7 +207,7 @@ hook.Add("Think", "Ar2_Proto_Loop", function()
 		if
 			ply:GetAmmoCount("ar2_proto") >= game.GetAmmoMax(game.GetAmmoID("ar2_proto"))
 				and wep:GetMaxClip1() - wep:Clip1() <= 0
-			or wep.ReloadTime <= CurTime()
+			or wep.ReloadTime >= CurTime()
 		then
 			ClipTimer = CurTime() + 5
 		end

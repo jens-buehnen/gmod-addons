@@ -81,7 +81,7 @@ function SWEP:Deploy()
 end
 
 function SWEP:Reload()
-	if self.ReloadTime <= CurTime() then
+	if self.ReloadTime >= CurTime() then
 		return false
 	end
 	self:DefaultReload(ACT_VM_RELOAD)
@@ -271,7 +271,7 @@ function SWEP:Think()
 		self.Idle = 1
 	end
 
-	if self:Clip1() <= 0 and self.Owner:GetAmmoCount(self.Primary.Ammo) > 0 and ReloadTime + 0.2 < CurTime() then
+	if self:Clip1() <= 0 and self.Owner:GetAmmoCount(self.Primary.Ammo) > 0 and self.ReloadTime + 0.2 <= CurTime() then
 		self:Reload()
 	end
 end
