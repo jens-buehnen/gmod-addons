@@ -55,7 +55,7 @@ function SWEP:Initialize()
 	self.viewpunches = 0
 	self.Idle = 0
 	self.IdleTimer = CurTime() + 1
-	self.ReloadTime = 0
+	ReloadTime = 0
 end
 
 function SWEP:Deploy()
@@ -81,11 +81,11 @@ function SWEP:Deploy()
 end
 
 function SWEP:Reload()
-	if self.ReloadTime <= CurTime() then
+	if ReloadTime <= CurTime() then
 		return false
 	end
 	self:DefaultReload(ACT_VM_RELOAD)
-	self.ReloadTime = CurTime() + self.Owner:GetViewModel():SequenceDuration() - 0.2
+	ReloadTime = CurTime() + self.Owner:GetViewModel():SequenceDuration() - 0.2
 end
 
 function SWEP:PrimaryAttack()
@@ -228,7 +228,7 @@ end
 
 function SWEP:Holster(wep)
 	self:StopSound("weapons/ez2/proto_ar2/charging.wav")
-	self.ReloadTime = CurTime()
+	ReloadTime = CurTime()
 
 	if CLIENT and IsValid(self.Owner) and not self.Owner:IsNPC() then
 		local vm = self.Owner:GetViewModel()
@@ -271,7 +271,7 @@ function SWEP:Think()
 		self.Idle = 1
 	end
 
-	if self:Clip1() <= 0 and self.Owner:GetAmmoCount(self.Primary.Ammo) > 0 and self.ReloadTime + 0.2 < CurTime() then
+	if self:Clip1() <= 0 and self.Owner:GetAmmoCount(self.Primary.Ammo) > 0 and ReloadTime + 0.2 < CurTime() then
 		self:Reload()
 	end
 end
