@@ -188,6 +188,9 @@ local BallTimer = CurTime() + 10
 hook.Add("Think", "Ar2_Proto_Loop", function()
 	for _, ply in player.Iterator() do
 		if not ply:HasWeapon("weapon_ar2_proto") then
+			AmmoTimer = CurTime() + 0.5
+			ClipTimer = CurTime() + 5
+			BallTimer = CurTime() + 10
 			return 0
 		end
 
