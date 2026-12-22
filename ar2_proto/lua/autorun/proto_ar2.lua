@@ -193,7 +193,7 @@ hook.Add("Think", "Ar2_Proto_Loop", function()
 			BallTimer = CurTime() + 10
 			return 0
 		end
-		local wep = ply:GetWeapon("ar2_proto")
+		local wep = ply:GetWeapon("weapon_ar2_proto")
 
 		if ply:GetAmmoCount("ar2_proto") >= game.GetAmmoMax(game.GetAmmoID("ar2_proto")) then
 			AmmoTimer = CurTime() + 0.5
