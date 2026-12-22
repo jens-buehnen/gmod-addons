@@ -193,6 +193,7 @@ hook.Add("Think", "Ar2_Proto_Loop", function()
 			BallTimer = CurTime() + 10
 			return 0
 		end
+		local wep = ply:GetWeapon("ar2_proto")
 
 		if ply:GetAmmoCount("ar2_proto") >= game.GetAmmoMax(game.GetAmmoID("ar2_proto")) then
 			AmmoTimer = CurTime() + 0.5
@@ -205,19 +206,18 @@ hook.Add("Think", "Ar2_Proto_Loop", function()
 
 		if
 			ply:GetAmmoCount("ar2_proto") >= game.GetAmmoMax(game.GetAmmoID("ar2_proto"))
-			and ply:GetWeapon("weapon_ar2_proto"):GetMaxClip1() - ply:GetWeapon("weapon_ar2_proto"):Clip1() <= 0
+			or wep:GetMaxClip1() - wep:Clip1() <= 0
 		then
 			ClipTimer = CurTime() + 5
 		end
 
 		if ClipTimer <= CurTime() then
 			ClipTimer = CurTime() + 5
-			if ply:GetWeapon("weapon_ar2_proto").ReloadTime <= CurTime() then
-				ply:GetWeapon("weapon_ar2_proto"):SetClip1(
+			wep:SetClip1(
 					math.Clamp(
-						ply:GetWeapon("weapon_ar2_proto"):Clip1() + 5,
+						wep:Clip1() + 5,
 						0,
-						ply:GetWeapon("weapon_ar2_proto"):GetMaxClip1()
+						wep:GetMaxClip1()
 					)
 				)
 			end
