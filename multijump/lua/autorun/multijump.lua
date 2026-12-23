@@ -7,17 +7,21 @@ local JumpLevel = 0
 hook.Add("SetupMove", "MultiJump", function(ply, mv)
 	if ply:OnGround() then
 		JumpLevel = 0
-		return
+		return false
+	end
+	if ply:GetMoveType() == 8 then
+		JumpLevel = 0
+		return false
 	end
 	if ply:WaterLevel() > 1 then
 		JumpLevel = 0
-		return
+		return false
 	end
 	if not mv:KeyPressed(IN_JUMP) then
-		return
+		return false
 	end
 	if JumpLevel >= GetConVarNumber("sv_multijump_count") then
-		return
+		return false
 	end
 
 	JumpLevel = JumpLevel + 1

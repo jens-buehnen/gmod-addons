@@ -185,7 +185,7 @@ function SWEP:SecondaryAttack()
 
 			timer.Simple(0.01, function()
 				if IsValid(self) and IsValid(self.Owner) then
-					for k, v in pairs(ents.FindInSphere(self.Owner:GetShootPos(), 60)) do
+					for _, v in pairs(ents.FindInSphere(self.Owner:GetShootPos(), 60)) do
 						if
 							IsValid(v)
 							and string.find(v:GetClass(), "prop_combine_ball")
