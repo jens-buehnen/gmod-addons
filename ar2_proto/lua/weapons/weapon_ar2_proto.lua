@@ -11,11 +11,11 @@ if CLIENT then
 end
 
 list.Add("NPCUsableWeapons", { class = "weapon_ar2_proto", title = "AR2 Proto", category = "Half-Life 2" })
+SWEP.Base = "weapon_base"
 SWEP.Author = "Breadman"
 SWEP.PrintName = "AR2 Proto"
 SWEP.Category = "Half-Life 2"
 SWEP.Spawnable = true
-SWEP.AdminSpawnable = true
 SWEP.ViewModelFOV = 60
 SWEP.ViewModel = "models/weapons/c_irifle_proto.mdl"
 SWEP.WorldModel = "models/weapons/w_irifle_proto.mdl"
@@ -23,7 +23,6 @@ SWEP.Weight = 5
 SWEP.Slot = 2
 SWEP.SlotPos = 10
 SWEP.UseHands = true
-SWEP.Base = "weapon_base"
 SWEP.HoldType = "ar2"
 SWEP.Primary.Sound = Sound("Weapon_AR2_Proto.Single")
 SWEP.Primary.ClipSize = 90

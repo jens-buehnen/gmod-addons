@@ -8,7 +8,7 @@ CreateConVar("sv_health_regen_delay", 2.5, FCVAR_ARCHIVE)
 CreateConVar("sv_maxarmor", 200, FCVAR_ARCHIVE)
 CreateConVar("sv_armor_regen_amount", 5, FCVAR_ARCHIVE)
 CreateConVar("sv_armor_regen_delay", 2.5, FCVAR_ARCHIVE)
-CreateConVar("sv_max_citadel_charger_mult", 2, FCVAR_ARCHIVE)
+CreateConVar("sv_max_citadel_charger_mult", 1.5, FCVAR_ARCHIVE)
 
 local HealthRegenTimer = CurTime() + GetConVarNumber("sv_health_regen_delay")
 local ArmorRegenTimer = CurTime() + GetConVarNumber("sv_armor_regen_delay")
