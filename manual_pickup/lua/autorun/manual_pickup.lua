@@ -45,7 +45,6 @@ hook.Add("PlayerCanPickupWeapon", "manual_pickup", function(ply, wep)
 end)
 
 hook.Add("PlayerCanPickupItem", "manual_pickup", function(ply, item)
-	print(item)
 	if not GetConVarNumber("sv_manual_pickup_ammo") == 1 then
 		return true
 	end
