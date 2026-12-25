@@ -8,7 +8,7 @@ if CLIENT then
 		{ font = "HalfLife2", size = ScreenScale(45), weight = 500, antialias = true, additive = true }
 	)
 end
-list.Add("NPCUsableWeapons", { class = "weapon_ar2_proto", title = "AR2 Proto", category = "Half-Life 2" })
+-- list.Add("NPCUsableWeapons", { class = "weapon_ar2_proto", title = "AR2 Proto", category = "Half-Life 2" })
 SWEP.IconLetter = "l"
 SWEP.Base = "weapon_base"
 SWEP.Author = "Breadman"
