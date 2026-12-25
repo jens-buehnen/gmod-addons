@@ -124,7 +124,15 @@ function SWEP:SecondaryAttack()
 						balls:SetPhysicsAttacker(self:GetOwner(), 1)
 
 						timer.Simple(1, function()
-							sound.Play("weapons/physcannon/energy_sing_explosion2.wav", balls:GetPos(), 120, 100, 0.6)
+							if balls:IsValid() then
+								sound.Play(
+									"weapons/physcannon/energy_sing_explosion2.wav",
+									balls:GetPos(),
+									120,
+									100,
+									0.6
+								)
+							end
 						end)
 
 						balls:Fire("explode", "", 1)
