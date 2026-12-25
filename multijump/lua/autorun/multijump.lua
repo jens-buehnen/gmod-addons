@@ -9,7 +9,7 @@ hook.Add("SetupMove", "MultiJump", function(ply, mv)
 		JumpLevel = 0
 		return false
 	end
-	if ply:GetMoveType() == 8 then
+	if ply:GetMoveType() == 8 or ply:GetMoveType() == 9 then
 		JumpLevel = 0
 		return false
 	end
