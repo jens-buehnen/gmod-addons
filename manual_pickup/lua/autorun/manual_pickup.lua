@@ -1,5 +1,5 @@
 if CLIENT then
-	return 0
+	return false
 end
 
 CreateConVar("sv_manual_pickup_weapons", 1, FCVAR_ARCHIVE)
@@ -38,7 +38,7 @@ hook.Add("PlayerCanPickupWeapon", "manual_pickup", function(ply, wep)
 	if ply:GetUseEntity() == wep and ply:KeyPressed(IN_USE) then
 		return true
 	end
-	if CurTime() - wep:GetCreationTime() <= 0.015 then
+	if wep:GetPos() == ply:GetPos() then
 		return true
 	end
 	return false

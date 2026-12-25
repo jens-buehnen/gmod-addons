@@ -178,7 +178,7 @@ game.AddAmmoType({
 })
 
 if CLIENT then
-	return 0
+	return false
 end
 
 local AmmoTimer = CurTime() + 0.5
@@ -191,7 +191,7 @@ hook.Add("Think", "Ar2_Proto_Loop", function()
 			AmmoTimer = CurTime() + 0.5
 			ClipTimer = CurTime() + 5
 			BallTimer = CurTime() + 10
-			return 0
+			return false
 		end
 		local wep = ply:GetWeapon("weapon_ar2_proto")
 

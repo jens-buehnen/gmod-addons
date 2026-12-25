@@ -18,13 +18,13 @@ end)
 
 concommand.Add("remove_current_weapon", function(ply)
 	if not ply:GetActiveWeapon():IsValid() then
-		return 0
+		return false
 	end
 	ply:StripWeapon(ply:GetActiveWeapon():GetClass())
 end)
 concommand.Add("remove_all_weapons", function(ply)
 	if not ply:GetActiveWeapon():IsValid() then
-		return 0
+		return false
 	end
 	ply:StripWeapons()
 end)

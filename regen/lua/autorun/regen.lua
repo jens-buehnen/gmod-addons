@@ -1,5 +1,5 @@
 if CLIENT then
-	return 0
+	return false
 end
 
 CreateConVar("sv_maxhealth", 100, FCVAR_ARCHIVE)
@@ -23,7 +23,7 @@ hook.Add("Think", "Regen_Loop", function()
 		if not ply:Alive() then
 			HealthRegenTimer = CurTime() + GetConVarNumber("sv_health_regen_delay")
 			ArmorRegenTimer = CurTime() + GetConVarNumber("sv_armor_regen_delay")
-			return 0
+			return false
 		end
 
 		ply:SetMaxHealth(GetConVarNumber("sv_maxhealth"))
