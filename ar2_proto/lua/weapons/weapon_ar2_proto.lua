@@ -33,6 +33,7 @@ SWEP.Primary.Cone = 0.04
 SWEP.Primary.Force = 10
 SWEP.Primary.Delay = 0.1
 SWEP.Secondary.ClipSize = -1
+SWEP.Secondary.DefaultClip = 0
 SWEP.Secondary.Automatic = true
 SWEP.Secondary.Ammo = "ar2_proto_alt"
 SWEP.Secondary.Delay = 1
