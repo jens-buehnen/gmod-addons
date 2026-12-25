@@ -59,5 +59,8 @@ hook.Add("PlayerCanPickupItem", "manual_pickup", function(ply, item)
 			return true
 		end
 	end
+	if item:GetPos() == ply:GetPos() then
+		return true
+	end
 	return false
 end)
