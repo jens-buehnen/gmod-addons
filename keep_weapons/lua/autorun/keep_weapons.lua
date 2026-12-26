@@ -1,10 +1,13 @@
 local weapons = {}
 local clip = {}
+local ammo = {}
 local lastWeapon = nil
 local activeWeapon = nil
 CreateConVar("sv_keep_weapons", 1, FCVAR_ARCHIVE)
+CreateConVar("sv_block_default_loadout", 1, FCVAR_ARCHIVE)
 
 hook.Add("DoPlayerDeath", "Death", function(ply)
+	ammo = ply:GetAmmo()
 	for _, wep in ipairs(ply:GetWeapons()) do
 		table.insert(weapons, wep:GetClass())
 		if wep:Clip1() ~= -1 then
@@ -26,8 +29,18 @@ hook.Add("DoPlayerDeath", "Death", function(ply)
 end)
 
 hook.Add("PlayerLoadout", "Spawn", function(ply)
-	if not cvars.Bool("sv_keep_weapons", true) then
-		return true
+	ply:StripWeapons()
+	ply:RemoveAllAmmo()
+	if GetConVarNumber("sv_keep_weapons") ~= 1 then
+		if GetConVarNumber("sv_block_default_loadout") ~= 1 then
+			return nil
+		else
+			return false
+		end
+	end
+
+	for id, count in pairs(ammo) do
+		ply:GiveAmmo(count, id)
 	end
 
 	for _, wep in ipairs(weapons) do
