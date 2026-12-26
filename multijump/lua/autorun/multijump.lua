@@ -13,6 +13,10 @@ hook.Add("SetupMove", "MultiJump", function(ply, mv)
 		JumpLevel = 0
 		return false
 	end
+	if ply:IsEFlagSet(1048576) then
+		JumpLevel = 0
+		return false
+	end
 	if ply:WaterLevel() > 1 then
 		JumpLevel = 0
 		return false
