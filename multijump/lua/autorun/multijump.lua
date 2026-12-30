@@ -1,7 +1,6 @@
 CreateConVar("sv_multijump_count", 2, FCVAR_ARCHIVE)
 CreateConVar("sv_multijump_force_mult", 1, FCVAR_ARCHIVE)
 game.AddParticles("particles/rocketjumptrail.pcf")
-PrecacheParticleSystem("doublejump_trail")
 local JumpLevel = 0
 
 hook.Add("SetupMove", "MultiJump", function(ply, mv)
