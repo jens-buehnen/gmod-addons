@@ -23,7 +23,7 @@ hook.Add("SetupMove", "MultiJump", function(ply, mv)
 	if not mv:KeyPressed(IN_JUMP) then
 		return false
 	end
-	if JumpLevel >= GetConVarNumber("sv_multijump_count") then
+	if JumpLevel >= GetConVarNumber("sv_multi_jump_count") then
 		return false
 	end
 
@@ -34,7 +34,7 @@ hook.Add("SetupMove", "MultiJump", function(ply, mv)
 			+ mv:GetAngles():Right() * math.Clamp(mv:GetSideSpeed(), -mv:GetMaxSpeed(), mv:GetMaxSpeed())
 	)
 
-	vel.z = ply:GetJumpPower() * GetConVarNumber("sv_multijump_force_mult")
+	vel.z = ply:GetJumpPower() * GetConVarNumber("sv_multi_jump_force_mult")
 
 	mv:SetVelocity(vel)
 	ply:DoCustomAnimEvent(PLAYERANIMEVENT_JUMP, -1)
