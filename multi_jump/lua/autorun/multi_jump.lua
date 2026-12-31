@@ -1,5 +1,5 @@
-CreateConVar("sv_multijump_count", 2, FCVAR_ARCHIVE)
-CreateConVar("sv_multijump_force_mult", 1, FCVAR_ARCHIVE)
+CreateConVar("sv_multi_jump_count", 2, FCVAR_ARCHIVE)
+CreateConVar("sv_multi_jump_force_mult", 1, FCVAR_ARCHIVE)
 game.AddParticles("particles/rocketjumptrail.pcf")
 local JumpLevel = 0
 
