@@ -1,7 +1,7 @@
 local drawingViewModel = false
 CreateConVar("viewmodel_opacity", 0.67, FCVAR_ARCHIVE)
 
-hook.Add("PreDrawViewModel", "TransparentViewModel", function(vm)
+hook.Add("PreDrawViewModel", "trans_viewmodel", function(vm)
 	if drawingViewModel then
 		return false
 	end
