@@ -1,7 +1,3 @@
-if CLIENT then
-	return false
-end
-
 CreateConVar("sv_manual_pickup_weapons", 1, FCVAR_ARCHIVE)
 CreateConVar("sv_manual_pickup_ammo", 1, FCVAR_ARCHIVE)
 

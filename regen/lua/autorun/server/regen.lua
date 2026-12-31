@@ -1,7 +1,3 @@
-if CLIENT then
-	return false
-end
-
 CreateConVar("sv_maxhealth", 100, FCVAR_ARCHIVE)
 CreateConVar("sv_health_regen_amount", 5, FCVAR_ARCHIVE)
 CreateConVar("sv_health_regen_delay", 2.5, FCVAR_ARCHIVE)
