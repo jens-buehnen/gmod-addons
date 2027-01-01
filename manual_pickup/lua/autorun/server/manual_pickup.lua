@@ -12,9 +12,6 @@ hook.Add("PlayerCanPickupWeapon", "manual_pickup", function(ply, wep)
 	then
 		return false
 	end
-	if not IsValid(wep:GetPhysicsObject()) then
-		return true
-	end
 	if ply:HasWeapon(wep:GetClass()) then
 		return true
 	end
@@ -32,9 +29,6 @@ hook.Add("PlayerCanPickupItem", "manual_pickup", function(ply, item)
 		return true
 	end
 	if autoPickupItems[item:GetClass()] then
-		return true
-	end
-	if not IsValid(item:GetPhysicsObject()) then
 		return true
 	end
 	if autoPickupAmmo[item:GetClass()] == nil then
