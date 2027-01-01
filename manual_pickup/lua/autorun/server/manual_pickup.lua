@@ -28,6 +28,12 @@ hook.Add("PlayerCanPickupWeapon", "manual_pickup", function(ply, wep)
 	if not GetConVarNumber("sv_manual_pickup_weapons") == 1 then
 		return true
 	end
+	if
+		GetConVarNumber("gmod_maxammo") > 0
+		and ply:GetAmmoCount(wep:GetPrimaryAmmoType()) >= GetConVarNumber("gmod_maxammo")
+	then
+		return false
+	end
 	if ply:HasWeapon(wep:GetClass()) then
 		return true
 	end
